@@ -206,6 +206,16 @@ def build_parser() -> argparse.ArgumentParser:
                         help="skip upload + stem task; reuse a previously completed Fadr asset id "
                              "(printed to stderr on every run)")
 
+    p_omr = sub.add_parser("omr", help="optical music recognition (scanned/typeset PDF or image) via Audiveris -> MusicXML")
+    p_omr.add_argument("file")
+    p_omr.add_argument("--out", default=None)
+    p_omr.add_argument("--work-dir", default=None,
+                       help="where to save Audiveris intermediate output (default: <file>_omr/)")
+    p_omr.add_argument("--audiveris-path", default=None,
+                       help="path to the Audiveris executable (default: AUDIVERIS_PATH env var, or auto-detect)")
+    p_omr.add_argument("--keep-intermediate", action="store_true",
+                       help="keep Audiveris's .omr project file and logs")
+
     # --- render & preview ---
     p_rn = sub.add_parser("render", help="render to midi / musicxml / pdf / png / lily")
     p_rn.add_argument("file")
@@ -374,6 +384,13 @@ def main(argv: list[str] | None = None) -> int:
                 args.file, out=args.out, work_dir=args.work_dir,
                 api_key=args.api_key, keep_downloads=args.keep_downloads,
                 melody_source=args.melody_source, resume_asset_id=args.resume_asset_id,
+            ))
+
+        elif args.cmd == "omr":
+            from debussy.omr import transcribe as omr_transcribe
+            print(omr_transcribe(
+                args.file, out=args.out, work_dir=args.work_dir,
+                audiveris_path=args.audiveris_path, keep_intermediate=args.keep_intermediate,
             ))
 
         elif args.cmd == "render":

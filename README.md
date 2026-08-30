@@ -142,6 +142,7 @@ Expressive markings that shape feel without changing pitches:
 | `debussy import FILE` | convert MIDI / ABC / Humdrum / MEI → MusicXML (via music21) |
 | `debussy transcribe FILE.wav` | audio → MusicXML, via Spotify's `basic-pitch` (optional extra). Prints an install hint instead of failing when the extra isn't present. |
 | `debussy fadr FILE.mp3 [--out F] [--work-dir D] [--api-key K] [--keep-downloads]` | audio → MusicXML via the [Fadr API](https://fadr.com/docs/api) (requires Fadr Plus): uploads the track, runs Fadr's "main" stem task, downloads the extracted melody MIDI + chord-progression MIDI, and merges them into a 2-part score (Melody with guessed chord symbols, Chords). Reads the key from `FADR_API_KEY` unless `--api-key` is given. |
+| `debussy omr FILE.pdf [--out F] [--work-dir D] [--audiveris-path P] [--keep-intermediate]` | scanned or typeset PDF/image → MusicXML via [Audiveris](https://github.com/Audiveris/audiveris) (a separate Java app — install it plus a Java 17+ runtime first). Auto-detects the executable via `AUDIVERIS_PATH` or the default Windows install path. Audiveris ships with no OCR language data by default — install an `eng.traineddata` file into its `config/tessdata` folder or chord symbols/lyrics won't be recognized. |
 
 ### Render & preview
 
@@ -218,6 +219,7 @@ claude-debussy/
 │   ├── ops.py          # note-level + vibe edits + lyrics
 │   ├── importers.py    # MIDI/ABC/Humdrum → MusicXML + optional audio transcribe
 │   ├── fadr.py          # Fadr API client: stem/MIDI extraction → merged MusicXML
+│   ├── omr.py           # Audiveris CLI wrapper: scanned/typeset PDF → MusicXML
 │   ├── render.py       # midi / musicxml / pdf / png / svg (via verovio)
 │   └── preview.py      # stdlib HTTP + SSE + Verovio live-reload server
 ├── examples/
