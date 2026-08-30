@@ -1,0 +1,504 @@
+<title>claude-debussy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #eaede7;
+    --paper-raised: #f5f6f1;
+    --paper-raised-2: #eef0e9;
+    --ink: #1e2430;
+    --ink-soft: #56606e;
+    --ink-faint: #7c8592;
+    --accent: #2f4373;
+    --accent-soft: #5068a0;
+    --brass: #93691f;
+    --brass-soft: #b5893f;
+    --rule: rgba(30, 36, 48, 0.16);
+    --rule-strong: rgba(30, 36, 48, 0.34);
+    --code-bg: #dfe3db;
+    --shadow: rgba(30, 36, 48, 0.08);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14171f;
+      --paper-raised: #1b1f29;
+      --paper-raised-2: #20242f;
+      --ink: #e9ece6;
+      --ink-soft: #a7aeb8;
+      --ink-faint: #6f7885;
+      --accent: #93a9df;
+      --accent-soft: #6e84bb;
+      --brass: #d9a94e;
+      --brass-soft: #e0bc76;
+      --rule: rgba(233, 236, 230, 0.16);
+      --rule-strong: rgba(233, 236, 230, 0.32);
+      --code-bg: #262b36;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #14171f;
+    --paper-raised: #1b1f29;
+    --paper-raised-2: #20242f;
+    --ink: #e9ece6;
+    --ink-soft: #a7aeb8;
+    --ink-faint: #6f7885;
+    --accent: #93a9df;
+    --accent-soft: #6e84bb;
+    --brass: #d9a94e;
+    --brass-soft: #e0bc76;
+    --rule: rgba(233, 236, 230, 0.16);
+    --rule-strong: rgba(233, 236, 230, 0.32);
+    --code-bg: #262b36;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, .mono, kbd, td.cmd, .cmd {
+    font-family: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+
+  a { color: var(--accent); }
+  a:hover { color: var(--brass); }
+
+  h1, h2, h3 { text-wrap: balance; font-weight: 600; }
+
+  .wrap {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 5.5rem 1.75rem 6rem;
+  }
+
+  /* ---------- staff-line divider, the recurring motif ---------- */
+  .staff {
+    height: 34px;
+    margin: 3.25rem 0 2.75rem;
+    background-image: repeating-linear-gradient(
+      var(--rule), var(--rule) 1px, transparent 1px, transparent 8px
+    );
+    background-size: 100% 8px;
+    background-position: top;
+    opacity: 0.9;
+  }
+  .staff.tight { height: 18px; margin: 2.25rem 0 2rem; background-size: 100% 4.5px; }
+
+  /* ---------- header / title block ---------- */
+  header.title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 500;
+  }
+  h1.name {
+    font-family: "Bodoni Moda", "Times New Roman", serif;
+    font-optical-sizing: auto;
+    font-size: clamp(2.6rem, 6vw, 3.6rem);
+    font-weight: 600;
+    font-style: italic;
+    margin: 0;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .tagline {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0.15rem 0 0;
+  }
+
+  /* ---------- section headings ---------- */
+  h2.section {
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.65rem;
+    margin: 0 0 1.1rem;
+    color: var(--accent);
+  }
+  h3.sub {
+    font-family: "Public Sans", sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--brass);
+    margin: 2.4rem 0 0.9rem;
+  }
+  h3.sub:first-child { margin-top: 0; }
+
+  p { margin: 0 0 1rem; color: var(--ink); }
+  p.lede { font-size: 1.08rem; color: var(--ink-soft); }
+  p:last-child { margin-bottom: 0; }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- inline code ---------- */
+  code.inline {
+    background: var(--code-bg);
+    color: var(--accent-soft);
+    padding: 0.12em 0.42em;
+    border-radius: 4px;
+    font-size: 0.87em;
+    white-space: nowrap;
+  }
+
+  /* ---------- command tables ---------- */
+  .table-scroll { overflow-x: auto; margin: 0 0 0.5rem; border-radius: 8px; }
+  table.cmds {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper-raised);
+    font-size: 0.92rem;
+  }
+  table.cmds th {
+    text-align: left;
+    font-family: "Public Sans", sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--rule-strong);
+    white-space: nowrap;
+  }
+  table.cmds td {
+    padding: 0.72rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    color: var(--ink-soft);
+  }
+  table.cmds tr:last-child td { border-bottom: none; }
+  table.cmds td.cmd {
+    color: var(--accent-soft);
+    white-space: nowrap;
+    font-size: 0.86rem;
+    padding-right: 1.5rem;
+  }
+  table.cmds tr:hover td { background: var(--paper-raised-2); }
+
+  /* ---------- digest notation grid ---------- */
+  table.digest { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table.digest td { padding: 0.5rem 0.9rem 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  table.digest tr:last-child td { border-bottom: none; }
+  table.digest td:first-child { color: var(--brass-soft); white-space: nowrap; width: 1%; }
+  table.digest td:last-child { color: var(--ink-soft); }
+
+  .digest-example {
+    background: var(--paper-raised);
+    border-left: 3px solid var(--brass-soft);
+    padding: 1rem 1.25rem;
+    margin: 0 0 1.5rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.86rem;
+    line-height: 1.9;
+    white-space: pre;
+    overflow-x: auto;
+    color: var(--ink-soft);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* ---------- setup checklist ---------- */
+  .setup-grid {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .setup-item {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    gap: 0.9rem;
+    padding: 1rem 1.15rem;
+    background: var(--paper-raised);
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+  }
+  .setup-item .req {
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--brass);
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+  .setup-item h4 {
+    margin: 0 0 0.3rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+  .setup-item p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .setup-item code.inline { margin: 0 0.15em; }
+
+  /* ---------- callout ---------- */
+  .callout {
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent-soft);
+    border-radius: 0 8px 8px 0;
+    padding: 1.1rem 1.3rem;
+    margin: 1.3rem 0;
+    font-size: 0.94rem;
+  }
+  .callout p { margin: 0 0 0.5rem; color: var(--ink-soft); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  .callout.warn { border-left-color: var(--brass); }
+  .callout.warn .label { color: var(--brass); }
+
+  /* ---------- workflow steps ---------- */
+  ol.workflow {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+  ol.workflow li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 0.9rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  ol.workflow li::before {
+    content: counter(step);
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: var(--brass);
+    line-height: 1.5;
+  }
+  ol.workflow li strong { color: var(--ink); }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  footer code.inline { font-size: 0.82em; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 3.5rem 1.15rem 4rem; }
+    footer { flex-direction: column; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="title">
+    <span class="eyebrow">Claude Code &middot; Project Skill</span>
+    <h1 class="name">claude-debussy</h1>
+    <p class="tagline">An agentic harness that lets Claude work with MusicXML scores at the level of music — key, chords, voice leading, structure — instead of raw XML, plus pipelines that get a new song into that world from audio or a scanned chart.</p>
+  </header>
+
+  <div class="staff"></div>
+
+  <section>
+    <h2 class="section">What it's for</h2>
+    <p class="lede">MusicXML is what every notation program reads, but it's brutal for an LLM to touch directly — the XML is verbose, and hand-edited XML routinely breaks ties, voice offsets, and part structure.</p>
+    <p><code class="inline">claude-debussy</code> wraps <a href="https://web.mit.edu/music21/">music21</a> in a CLI, <code class="inline">debussy</code>, that gives Claude two things instead: <strong>views</strong> that turn a score into compact, readable text (a key analysis, a Roman-numeral progression, a per-measure "digest"), and <strong>ops</strong> that make edits by measure/beat/voice. Claude never sees or writes the XML itself.</p>
+    <p>Two intake pipelines feed the same world: <strong>Fadr</strong> pulls a melody and chord progression straight out of an audio recording, and <strong>Audiveris (OMR)</strong> reads a scanned or typeset PDF chart. Either one lands you in the same MusicXML the rest of the toolkit understands.</p>
+  </section>
+
+  <h3 class="sub">Setup</h3>
+  <div class="setup-grid">
+    <div class="setup-item">
+      <span class="req">i.</span>
+      <div>
+        <h4>Base install</h4>
+        <p><code class="inline">pip install -e .</code> from the repo root. Pulls <code class="inline">music21</code>, <code class="inline">verovio</code>, <code class="inline">cairosvg</code>, <code class="inline">pypdf</code>, <code class="inline">requests</code>.</p>
+      </div>
+    </div>
+    <div class="setup-item">
+      <span class="req">ii.</span>
+      <div>
+        <h4>Fadr transcription</h4>
+        <p>Needs a Fadr Plus subscription and an API key from the account's API tab, set as <code class="inline">FADR_API_KEY</code> (or passed via <code class="inline">--api-key</code>).</p>
+      </div>
+    </div>
+    <div class="setup-item">
+      <span class="req">iii.</span>
+      <div>
+        <h4>OMR (Audiveris)</h4>
+        <p>A separate Java app — install a Java 17+ runtime plus <a href="https://github.com/Audiveris/audiveris/releases">Audiveris</a> itself. For chord symbols and lyrics to be read at all, drop an <code class="inline">eng.traineddata</code> file into Audiveris's <code class="inline">config/tessdata</code> folder — it ships with no OCR language data.</p>
+      </div>
+    </div>
+    <div class="setup-item">
+      <span class="req">iv.</span>
+      <div>
+        <h4>Optional: <code class="inline">basic-pitch</code></h4>
+        <p><code class="inline">pip install -e '.[transcribe]'</code> — an alternate audio→MIDI path via Spotify's model. Pulls ~1GB of TensorFlow; the Fadr path above is generally the better default.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="staff tight"></div>
+
+  <section>
+    <h2 class="section">Using it</h2>
+    <p><strong>From Claude Code:</strong> the skill lives at <code class="inline">.claude/skills/debussy/</code> in this project and activates on its own whenever you ask Claude to read or edit a <code class="inline">.musicxml</code> file while working inside the repo — nothing to invoke by name.</p>
+    <p><strong>On a new song, directly:</strong></p>
+    <div class="table-scroll">
+      <table class="cmds">
+        <tr><td class="cmd">debussy fadr song.mp3 --out song.musicxml</td><td>from an audio recording</td></tr>
+        <tr><td class="cmd">debussy omr chart.pdf --out chart.musicxml</td><td>from a scanned/typeset PDF chart</td></tr>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="label">Across machines</span>
+      <p>Skills and settings travel with the project — clone the repo and <code class="inline">pip install -e .</code> on a second machine and everything above comes with it. Chat/session history does <strong>not</strong> sync (it's local per device by design); don't route it through a cloud-sync folder — actively-written session files risk corruption from real-time sync.</p>
+    </div>
+  </section>
+
+  <div class="staff"></div>
+
+  <section>
+    <h2 class="section">Command reference</h2>
+
+    <h3 class="sub">Views — read the score</h3>
+    <div class="table-scroll">
+      <table class="cmds">
+        <tr><td class="cmd">info FILE</td><td>title, composer, key, time sig, tempo, parts, ranges, measure count</td></tr>
+        <tr><td class="cmd">digest FILE [--measures A-B] [--part N]</td><td>compact per-measure text dump — see below</td></tr>
+        <tr><td class="cmd">structure FILE</td><td>rehearsal marks, repeats, tempo/key/time changes</td></tr>
+        <tr><td class="cmd">key FILE</td><td>best key + top-4 alternates with correlation scores</td></tr>
+        <tr><td class="cmd">chords FILE [--measures A-B] [--per-measure]</td><td>Roman-numeral chord analysis</td></tr>
+        <tr><td class="cmd">progression FILE</td><td>one-line Roman-numeral summary</td></tr>
+      </table>
+    </div>
+
+    <h3 class="sub">Note-level ops</h3>
+    <div class="table-scroll">
+      <table class="cmds">
+        <tr><td class="cmd">set-note FILE --measure N --beat B --pitch P</td><td>change the pitch at a beat</td></tr>
+        <tr><td class="cmd">set-rest FILE --measure N --beat B</td><td>replace a note with a rest</td></tr>
+        <tr><td class="cmd">transpose FILE --interval I [--measures A-B]</td><td>e.g. <code class="inline">M3</code>, <code class="inline">-P5</code></td></tr>
+        <tr><td class="cmd">replace-measure FILE --measure N --spec "…"</td><td>rewrite a measure/voice from a digest-style spec</td></tr>
+        <tr><td class="cmd">insert-measure FILE --after N</td><td>insert an empty measure</td></tr>
+        <tr><td class="cmd">delete-measures FILE --range A-B</td><td>remove a measure range</td></tr>
+        <tr><td class="cmd">apply FILE SCRIPT.py</td><td>escape hatch — arbitrary music21 snippet with <code class="inline">score</code> in scope</td></tr>
+      </table>
+    </div>
+
+    <h3 class="sub">Vibe edits — feel, not pitch</h3>
+    <div class="table-scroll">
+      <table class="cmds">
+        <tr><td class="cmd">dynamic FILE --measure N --beat B --marking p</td><td><code class="inline">pp p mp mf f ff fff fp sf sfz</code></td></tr>
+        <tr><td class="cmd">articulation FILE --measure N --beat B --kind staccato</td><td>staccato / accent / marcato / tenuto / fermata …</td></tr>
+        <tr><td class="cmd">tempo FILE --measure N --bpm 96 --text "Andante"</td><td>tempo / metronome marking</td></tr>
+        <tr><td class="cmd">text FILE --measure N --beat B --text "rit."</td><td>free-form text expression</td></tr>
+        <tr><td class="cmd">slur FILE --from-measure … --to-measure …</td><td>add a slur</td></tr>
+        <tr><td class="cmd">hairpin FILE --kind cresc|dim --from-measure …</td><td>crescendo / diminuendo</td></tr>
+      </table>
+    </div>
+
+    <h3 class="sub">Lyrics</h3>
+    <div class="table-scroll">
+      <table class="cmds">
+        <tr><td class="cmd">lyrics FILE --measures A-B --text "Twin-kle twin-kle"</td><td>hyphens split a word across notes; <code class="inline">--verse N</code> for multi-verse</td></tr>
+        <tr><td class="cmd">clear-lyrics FILE --measures A-B</td><td>remove lyrics from a range</td></tr>
+      </table>
+    </div>
+
+    <h3 class="sub">Import &amp; transcribe — get a new song in</h3>
+    <div class="table-scroll">
+      <table class="cmds">
+        <tr><td class="cmd">import FILE</td><td>MIDI / ABC / Humdrum / MEI → MusicXML</td></tr>
+        <tr><td class="cmd">transcribe FILE.wav</td><td>audio → MusicXML via <code class="inline">basic-pitch</code> (optional extra)</td></tr>
+        <tr><td class="cmd">fadr FILE.mp3 [--out F] [--keep-downloads]</td><td>audio → melody + chords via the Fadr API</td></tr>
+        <tr><td class="cmd">omr FILE.pdf [--out F] [--audiveris-path P]</td><td>scanned/typeset chart → MusicXML via Audiveris</td></tr>
+      </table>
+    </div>
+
+    <h3 class="sub">Render &amp; preview</h3>
+    <div class="table-scroll">
+      <table class="cmds">
+        <tr><td class="cmd">render FILE --format midi|musicxml|pdf|png|svg|lily</td><td>Verovio-backed — no LilyPond/MuseScore needed</td></tr>
+        <tr><td class="cmd">preview FILE [--port 8765]</td><td>live-reload browser view: notation, MIDI playback, zoom</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <div class="staff"></div>
+
+  <section>
+    <h2 class="section">Digest notation</h2>
+    <p>The compact format Claude reads and writes music in. <code class="inline">replace-measure --spec</code> takes the same grammar.</p>
+    <div class="digest-example">m.1  [I]
+  v1 (Soprano): @1 C4/q  @2 E4/q  @3 G4/q  @4 C5/q
+  v1 (Bass):    @1 C3/h  @3 G3/h</div>
+    <table class="digest">
+      <tr><td>m.N [Figure]</td><td>measure number + Roman-numeral chord figure</td></tr>
+      <tr><td>vK (Name)</td><td>voice K of the named part</td></tr>
+      <tr><td>@B</td><td>beat position, 1-indexed</td></tr>
+      <tr><td>C4, F#5, Bb3</td><td>scientific pitch notation</td></tr>
+      <tr><td>q h w e s t</td><td>quarter, half, whole, 8th, 16th, 32nd</td></tr>
+      <tr><td>q. h..</td><td>dotted, double-dotted</td></tr>
+      <tr><td>q3 e5 q7</td><td>triplet / quintuplet / septuplet</td></tr>
+      <tr><td>[C4,E4,G4]/q</td><td>simultaneous chord</td></tr>
+      <tr><td>R/q</td><td>rest</td></tr>
+      <tr><td>~C4/q</td><td>continued tied note</td></tr>
+    </table>
+  </section>
+
+  <div class="staff"></div>
+
+  <section>
+    <h2 class="section">A typical session</h2>
+    <ol class="workflow">
+      <li><span>A score lands in the project, or gets pulled in via <strong>fadr</strong>/<strong>omr</strong> — either way, an existing recording or chart becomes a <code class="inline">.musicxml</code> file.</span></li>
+      <li><span>Ask for something in plain terms — <strong>"the bridge feels static, can the bass move more?"</strong> Claude runs <code class="inline">info</code> / <code class="inline">digest</code> / <code class="inline">progression</code> to find the bridge and understand it.</span></li>
+      <li><span>Start <code class="inline">debussy preview score.musicxml</code> in a terminal and open the printed URL to watch edits render live.</span></li>
+      <li><span>Claude proposes a new line in digest notation, then applies it with <code class="inline">replace-measure</code> / <code class="inline">set-note</code> — the browser re-renders on every op.</span></li>
+      <li><span>Claude runs <code class="inline">digest</code> on the changed range to confirm the edit landed as intended.</span></li>
+    </ol>
+  </section>
+
+  <div class="callout warn" style="margin-top: 2.5rem;">
+    <span class="label">Before pushing to a public repo</span>
+    <p>Anything derived from a copyrighted recording or chart — a scanned PDF, an OMR/Fadr transcription, an arrangement built from one — shouldn't go into a public GitHub repo. Keep that material local or in a private repo; only the toolkit itself (code, tests, original/public-domain example scores) belongs in public source control.</p>
+  </div>
+
+  <footer>
+    <span>claude-debussy &middot; <code class="inline">debussy --help</code> for the full CLI</span>
+    <span>github.com/gtwaites/claude-debussy</span>
+  </footer>
+
+</div>
