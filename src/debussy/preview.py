@@ -208,28 +208,37 @@ _PAGE = r"""<!doctype html>
 # ---------------------------------------------------------------------------
 
 
+# The ThreadingMixIn server below runs each request on its own thread, and
+# /events holds its connection open for the SSE channel's lifetime. Verovio's
+# native toolkit is not safe to touch from multiple threads concurrently — an
+# overlapping /score.json render alongside another request has been observed
+# to segfault the whole process — so every call into it is serialized here.
+_verovio_lock = threading.Lock()
+
+
 def _render_payload(score_path: Path) -> dict:
     """Render the score to {pages, midi} using the Verovio Python binding."""
     import verovio
 
-    tk = verovio.toolkit()
-    tk.setOptions(
-        {
-            "pageWidth": 2100,
-            "pageHeight": 2970,
-            "scale": 40,
-            "adjustPageHeight": True,
-            "breaks": "auto",
-            "footer": "none",
-            "header": "auto",
-            "svgHtml5": True,
-        }
-    )
-    tk.loadFile(str(score_path))
-    n = tk.getPageCount()
-    pages = [tk.renderToSVG(i) for i in range(1, n + 1)]
-    midi = tk.renderToMIDI()  # base64 string
-    return {"pages": pages, "midi": midi}
+    with _verovio_lock:
+        tk = verovio.toolkit()
+        tk.setOptions(
+            {
+                "pageWidth": 2100,
+                "pageHeight": 2970,
+                "scale": 40,
+                "adjustPageHeight": True,
+                "breaks": "auto",
+                "footer": "none",
+                "header": "auto",
+                "svgHtml5": True,
+            }
+        )
+        tk.loadFile(str(score_path))
+        n = tk.getPageCount()
+        pages = [tk.renderToSVG(i) for i in range(1, n + 1)]
+        midi = tk.renderToMIDI()  # base64 string
+        return {"pages": pages, "midi": midi}
 
 
 # ---------------------------------------------------------------------------

@@ -9,7 +9,7 @@
     <creator type="composer">Joseph Kosma</creator>
     <creator type="lyricist">Jacques Prévert / Johnny Mercer</creator>
     <encoding>
-      <encoding-date>2026-04-09</encoding-date>
+      <encoding-date>2026-08-22</encoding-date>
       <software>music21 v.9.9.1</software>
     </encoding>
   </identification>
@@ -20,45 +20,45 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Pb94a60c5e43e8892154f216f4e28d595">
+    <score-part id="Pc69835f011eab537e5eb2bd3a0f32cac">
       <part-name>Flute</part-name>
       <part-abbreviation>Fl</part-abbreviation>
-      <score-instrument id="I22eb003a2585e607677b71b68a35b223">
+      <score-instrument id="Ie10ae482272f5606837b7dab1781f529">
         <instrument-name>Flute</instrument-name>
         <instrument-abbreviation>Fl</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I22eb003a2585e607677b71b68a35b223">
+      <midi-instrument id="Ie10ae482272f5606837b7dab1781f529">
         <midi-channel>1</midi-channel>
         <midi-program>74</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="Pb0d811fe2fb21da0e976eae0e93e0db2">
+    <score-part id="P1a35f26188794c22e593acaac7d7ddf0">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I7a86627b2fa3b664b2b86f0a9eb073a0">
+      <score-instrument id="Iba58e01890a18cdd9c3a4f48194741db">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I7a86627b2fa3b664b2b86f0a9eb073a0">
+      <midi-instrument id="Iba58e01890a18cdd9c3a4f48194741db">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P4099b18d8539421d99b91056cc93482a">
+    <score-part id="P4d1ebc91ae296b754521e95f2ec1a5ea">
       <part-name>Bass</part-name>
       <part-abbreviation>Ac b</part-abbreviation>
-      <score-instrument id="I70b85504aa53cb532ba725b476dd82c3">
+      <score-instrument id="Id4c7cb9ec9b68cc6467175f80c10d1ec">
         <instrument-name>Acoustic Bass</instrument-name>
         <instrument-abbreviation>Ac b</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I70b85504aa53cb532ba725b476dd82c3">
+      <midi-instrument id="Id4c7cb9ec9b68cc6467175f80c10d1ec">
         <midi-channel>3</midi-channel>
         <midi-program>33</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Pb94a60c5e43e8892154f216f4e28d595">
+  <part id="Pc69835f011eab537e5eb2bd3a0f32cac">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -319,7 +319,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="Pb0d811fe2fb21da0e976eae0e93e0db2">
+  <part id="P1a35f26188794c22e593acaac7d7ddf0">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -900,7 +900,7 @@
     </measure>
   </part>
   <!--=========================== Part 3 ===========================-->
-  <part id="P4099b18d8539421d99b91056cc93482a">
+  <part id="P4d1ebc91ae296b754521e95f2ec1a5ea">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

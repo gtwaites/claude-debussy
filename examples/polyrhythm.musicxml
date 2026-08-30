@@ -8,7 +8,7 @@
   <identification>
     <creator type="composer">original, for test fixture</creator>
     <encoding>
-      <encoding-date>2026-04-09</encoding-date>
+      <encoding-date>2026-08-22</encoding-date>
       <software>music21 v.9.9.1</software>
     </encoding>
   </identification>
@@ -19,33 +19,33 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P874e21bc5a4b2fb0cc499b1aa9a2fb2f">
+    <score-part id="Pb93555f8bb1bef6ee1a6e1fb604d0c8e">
       <part-name>RH</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Ice62080b723bed9e8100691d26dfcfda">
+      <score-instrument id="Id968bf8d58d86ed616d967b9c1f8a4dd">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ice62080b723bed9e8100691d26dfcfda">
+      <midi-instrument id="Id968bf8d58d86ed616d967b9c1f8a4dd">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="Paf953970a9c8ac6772ad3ce15a321163">
+    <score-part id="Pa3f177e570952bfc65fbd591273b838a">
       <part-name>LH</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I40fd94d2017db3f3c0fa0fc584f74a76">
+      <score-instrument id="Ibab6563a1b4c51996d19d8581cac64bb">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I40fd94d2017db3f3c0fa0fc584f74a76">
+      <midi-instrument id="Ibab6563a1b4c51996d19d8581cac64bb">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P874e21bc5a4b2fb0cc499b1aa9a2fb2f">
+  <part id="Pb93555f8bb1bef6ee1a6e1fb604d0c8e">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -399,7 +399,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="Paf953970a9c8ac6772ad3ce15a321163">
+  <part id="Pa3f177e570952bfc65fbd591273b838a">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

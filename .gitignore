@@ -2,4 +2,12 @@
 __pycache__/
 *.pyc
 .DS_Store
+.tools/
+out/
+
+# Contains a scanned copy of a copyrighted commercial lead sheet, plus
+# derivative transcriptions/arrangements built from it. This repo is public
+# on GitHub -- do not commit without an explicit decision to do so.
+YoungAndNaive/
+YoungAndNaive.zip
 

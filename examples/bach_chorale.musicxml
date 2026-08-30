@@ -8,7 +8,7 @@
   <identification>
     <creator type="composer">J. S. Bach</creator>
     <encoding>
-      <encoding-date>2026-04-09</encoding-date>
+      <encoding-date>2026-08-22</encoding-date>
       <software>music21 v.9.9.1</software>
       <software>Finale for Macintosh</software>
       <software>Dolet Light for Finale 2006</software>
@@ -28,28 +28,28 @@
     <score-part id="P1">
       <part-name>Soprano</part-name>
       <part-abbreviation>S.</part-abbreviation>
-      <score-instrument id="I4c7158628549befe18e4396667fdcf88">
+      <score-instrument id="I436b183c6a2ebad08256374d544514b6">
         <instrument-name>Instrument 1</instrument-name>
       </score-instrument>
     </score-part>
     <score-part id="P2">
       <part-name>Alto</part-name>
       <part-abbreviation>A.</part-abbreviation>
-      <score-instrument id="Id625c8a9a0fb675dd9691d4d7d2165f9">
+      <score-instrument id="I925b87de5c706565b1ac5652ceac7902">
         <instrument-name>Instrument 2</instrument-name>
       </score-instrument>
     </score-part>
     <score-part id="P3">
       <part-name>Tenor</part-name>
       <part-abbreviation>T.</part-abbreviation>
-      <score-instrument id="Ia43eee9ab1f1b6e283a22fd6153013cb">
+      <score-instrument id="I6892bd8f74839ced91e3710035440cfc">
         <instrument-name>Instrument 3</instrument-name>
       </score-instrument>
     </score-part>
     <score-part id="P4">
       <part-name>Bass</part-name>
       <part-abbreviation>B.</part-abbreviation>
-      <score-instrument id="I9e5787e86af98975543f33bdb47afd35">
+      <score-instrument id="I11030b6a3f99770ce668358ba125d198">
         <instrument-name>Instrument 4</instrument-name>
       </score-instrument>
     </score-part>

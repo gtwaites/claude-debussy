@@ -8,7 +8,7 @@
   <identification>
     <creator type="composer">original, for test fixture</creator>
     <encoding>
-      <encoding-date>2026-04-09</encoding-date>
+      <encoding-date>2026-08-22</encoding-date>
       <software>music21 v.9.9.1</software>
     </encoding>
   </identification>
@@ -19,45 +19,45 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Pa96c9d48010e094229e8bfbc0359a6fe">
+    <score-part id="P84584f0c2722e99ea2ba5e32fc1dff02">
       <part-name>Vocal</part-name>
       <part-abbreviation>V</part-abbreviation>
-      <score-instrument id="Id38cc85c88502ad6d085c358039b07c1">
+      <score-instrument id="I41b50d5d39b5ca575b4d5a731ce80e0b">
         <instrument-name>Voice</instrument-name>
         <instrument-abbreviation>V</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Id38cc85c88502ad6d085c358039b07c1">
+      <midi-instrument id="I41b50d5d39b5ca575b4d5a731ce80e0b">
         <midi-channel>1</midi-channel>
         <midi-program>54</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P4031698901b9daa5e0b76b2ede338462">
+    <score-part id="P3cae634620ecaa17a69aadb73ca678d8">
       <part-name>Piano RH</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I6727dc9908c3411a727a3a0aa22d694e">
+      <score-instrument id="I960205647deb35415e647074d7cedca3">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I6727dc9908c3411a727a3a0aa22d694e">
+      <midi-instrument id="I960205647deb35415e647074d7cedca3">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P494abf7966d8b313dcd5e62395231fa1">
+    <score-part id="P3e2928671c471337e235a02acc9365d3">
       <part-name>Piano LH</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I07356c8835377e008dcc7f209d15c8b0">
+      <score-instrument id="Id8fed1bd4e4c695be8a32577c682eefe">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I07356c8835377e008dcc7f209d15c8b0">
+      <midi-instrument id="Id8fed1bd4e4c695be8a32577c682eefe">
         <midi-channel>3</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Pa96c9d48010e094229e8bfbc0359a6fe">
+  <part id="P84584f0c2722e99ea2ba5e32fc1dff02">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -516,7 +516,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P4031698901b9daa5e0b76b2ede338462">
+  <part id="P3cae634620ecaa17a69aadb73ca678d8">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -977,7 +977,7 @@
     </measure>
   </part>
   <!--=========================== Part 3 ===========================-->
-  <part id="P494abf7966d8b313dcd5e62395231fa1">
+  <part id="P3e2928671c471337e235a02acc9365d3">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

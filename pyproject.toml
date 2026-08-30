@@ -12,6 +12,7 @@ dependencies = [
     "verovio>=4.0",
     "cairosvg>=2.7",
     "pypdf>=4.0",
+    "requests>=2.31",
 ]
 
 [project.optional-dependencies]

@@ -8,7 +8,7 @@
   <identification>
     <creator type="composer">trad. (arr. for test fixture)</creator>
     <encoding>
-      <encoding-date>2026-04-09</encoding-date>
+      <encoding-date>2026-08-22</encoding-date>
       <software>music21 v.9.9.1</software>
     </encoding>
   </identification>
@@ -19,57 +19,57 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P7cd3705e199cc5e2cae8ad850d917601">
+    <score-part id="P689c06f1a547fb950da5eb51e87e2fc2">
       <part-name>Tenor</part-name>
       <part-abbreviation>V</part-abbreviation>
-      <score-instrument id="I1e1ded972cfefbf84719b8e27f6959f2">
+      <score-instrument id="I5ece51420f17dd2bee0c121ead36bf93">
         <instrument-name>Voice</instrument-name>
         <instrument-abbreviation>V</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I1e1ded972cfefbf84719b8e27f6959f2">
+      <midi-instrument id="I5ece51420f17dd2bee0c121ead36bf93">
         <midi-channel>1</midi-channel>
         <midi-program>54</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P148e5a51c38378f77172e4b87b5ed118">
+    <score-part id="P94e49f4d17c6cae73f6b3339d1ffccc0">
       <part-name>Lead</part-name>
       <part-abbreviation>V</part-abbreviation>
-      <score-instrument id="I735d92ebbdfc6f88f86fd79998f7b8b8">
+      <score-instrument id="I4a55aa0cccdee8e40b178b0ff6674cd9">
         <instrument-name>Voice</instrument-name>
         <instrument-abbreviation>V</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I735d92ebbdfc6f88f86fd79998f7b8b8">
+      <midi-instrument id="I4a55aa0cccdee8e40b178b0ff6674cd9">
         <midi-channel>2</midi-channel>
         <midi-program>54</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="P1d643bad5aa4da19726970e7cc7814e6">
+    <score-part id="Pf54fde92af21a6450bf50434e641c305">
       <part-name>Baritone</part-name>
       <part-abbreviation>V</part-abbreviation>
-      <score-instrument id="I70b44672b0d52d33989dffef0880f0c3">
+      <score-instrument id="Ib6ed7f2a513ec6dc7fd341904fab869a">
         <instrument-name>Voice</instrument-name>
         <instrument-abbreviation>V</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I70b44672b0d52d33989dffef0880f0c3">
+      <midi-instrument id="Ib6ed7f2a513ec6dc7fd341904fab869a">
         <midi-channel>3</midi-channel>
         <midi-program>54</midi-program>
       </midi-instrument>
     </score-part>
-    <score-part id="Pde00437867bb7a569ceb4bda3f687b53">
+    <score-part id="P5c5fee63019d247f998644e10699cedd">
       <part-name>Bass</part-name>
       <part-abbreviation>V</part-abbreviation>
-      <score-instrument id="I815117bf333adc7059bb17df10b1e3e8">
+      <score-instrument id="I1d0e51a99a4b21eea8ec433665691a90">
         <instrument-name>Voice</instrument-name>
         <instrument-abbreviation>V</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I815117bf333adc7059bb17df10b1e3e8">
+      <midi-instrument id="I1d0e51a99a4b21eea8ec433665691a90">
         <midi-channel>4</midi-channel>
         <midi-program>54</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P7cd3705e199cc5e2cae8ad850d917601">
+  <part id="P689c06f1a547fb950da5eb51e87e2fc2">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -214,7 +214,7 @@
     </measure>
   </part>
   <!--=========================== Part 2 ===========================-->
-  <part id="P148e5a51c38378f77172e4b87b5ed118">
+  <part id="P94e49f4d17c6cae73f6b3339d1ffccc0">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -345,7 +345,7 @@
     </measure>
   </part>
   <!--=========================== Part 3 ===========================-->
-  <part id="P1d643bad5aa4da19726970e7cc7814e6">
+  <part id="Pf54fde92af21a6450bf50434e641c305">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -481,7 +481,7 @@
     </measure>
   </part>
   <!--=========================== Part 4 ===========================-->
-  <part id="Pde00437867bb7a569ceb4bda3f687b53">
+  <part id="P5c5fee63019d247f998644e10699cedd">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

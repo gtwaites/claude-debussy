@@ -190,6 +190,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_tx.add_argument("file")
     p_tx.add_argument("--out", default=None)
 
+    p_fadr = sub.add_parser("fadr", help="transcribe audio via the Fadr API (melody + chords) → MusicXML")
+    p_fadr.add_argument("file")
+    p_fadr.add_argument("--out", default=None)
+    p_fadr.add_argument("--work-dir", default=None,
+                        help="where to save downloaded stems/midi (default: <file>_fadr/)")
+    p_fadr.add_argument("--api-key", default=None,
+                        help="Fadr API key (default: FADR_API_KEY env var)")
+    p_fadr.add_argument("--keep-downloads", action="store_true",
+                        help="keep the downloaded melody/chords MIDI files")
+    p_fadr.add_argument("--melody-source", default="auto", choices=["auto", "vocals", "melody"],
+                        help="which extracted MIDI to treat as 'the melody': auto prefers "
+                             "vocals and falls back to Fadr's non-vocal melody stem")
+    p_fadr.add_argument("--resume-asset-id", default=None,
+                        help="skip upload + stem task; reuse a previously completed Fadr asset id "
+                             "(printed to stderr on every run)")
+
     # --- render & preview ---
     p_rn = sub.add_parser("render", help="render to midi / musicxml / pdf / png / lily")
     p_rn.add_argument("file")
@@ -206,6 +222,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Some views render non-ASCII (e.g. tempo as "♩=120"); on Windows the
+    # console's default codepage can't encode that and print() would crash.
+    for stream_ in (sys.stdout, sys.stderr):
+        if hasattr(stream_, "reconfigure"):
+            stream_.reconfigure(encoding="utf-8", errors="replace")
+
     parser = build_parser()
     args = parser.parse_args(argv)
 
@@ -345,6 +367,14 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "transcribe":
             from debussy.importers import transcribe_audio
             print(transcribe_audio(args.file, out=args.out))
+
+        elif args.cmd == "fadr":
+            from debussy.fadr import transcribe as fadr_transcribe
+            print(fadr_transcribe(
+                args.file, out=args.out, work_dir=args.work_dir,
+                api_key=args.api_key, keep_downloads=args.keep_downloads,
+                melody_source=args.melody_source, resume_asset_id=args.resume_asset_id,
+            ))
 
         elif args.cmd == "render":
             from debussy.render import render
