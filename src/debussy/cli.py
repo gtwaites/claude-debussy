@@ -205,6 +205,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_fadr.add_argument("--resume-asset-id", default=None,
                         help="skip upload + stem task; reuse a previously completed Fadr asset id "
                              "(printed to stderr on every run)")
+    p_fadr.add_argument("--tempo-scale", type=float, default=1.0,
+                        help="correct a tempo-octave error in Fadr's beat tracking: 2 doubles "
+                             "the tempo and note values (same audio timing, twice the bars), "
+                             "0.5 halves both")
+
+    p_cs = sub.add_parser("score-chords",
+                          help="score an estimated chord transcription against a reference, bar by bar")
+    p_cs.add_argument("reference", help="reference score (e.g. the engraved arrangement)")
+    p_cs.add_argument("estimate", help="estimated score (e.g. `debussy fadr` output)")
+    p_cs.add_argument("--ref-part", type=int, default=None,
+                      help="reference part index (default: the part with the most chord symbols)")
+    p_cs.add_argument("--est-part", type=int, default=None,
+                      help="estimate part index (default: the part with the most chord symbols; "
+                           "use 1 for the raw block chords in `debussy fadr` output)")
+    p_cs.add_argument("--grid", type=float, default=0.5, help="frame size in quarters (default 0.5)")
+    p_cs.add_argument("--threshold", type=float, default=0.75,
+                      help="fraction of a bar's frames that must match for the bar to count (default 0.75)")
+    p_cs.add_argument("--csv", default=None, help="also write the per-bar table to this CSV file")
+    p_cs.add_argument("--summary", action="store_true", help="omit the per-bar table")
 
     p_omr = sub.add_parser("omr", help="optical music recognition (scanned/typeset PDF or image) via Audiveris -> MusicXML")
     p_omr.add_argument("file")
@@ -384,6 +403,14 @@ def main(argv: list[str] | None = None) -> int:
                 args.file, out=args.out, work_dir=args.work_dir,
                 api_key=args.api_key, keep_downloads=args.keep_downloads,
                 melody_source=args.melody_source, resume_asset_id=args.resume_asset_id,
+                tempo_scale=args.tempo_scale,
+            ))
+
+        elif args.cmd == "score-chords":
+            from debussy.chordscore import score_chords
+            print(score_chords(
+                args.reference, args.estimate, ref_part=args.ref_part, est_part=args.est_part,
+                grid=args.grid, threshold=args.threshold, csv_out=args.csv, show_bars=not args.summary,
             ))
 
         elif args.cmd == "omr":

@@ -442,7 +442,8 @@
       <table class="cmds">
         <tr><td class="cmd">import FILE</td><td>MIDI / ABC / Humdrum / MEI → MusicXML</td></tr>
         <tr><td class="cmd">transcribe FILE.wav</td><td>audio → MusicXML via <code class="inline">basic-pitch</code> (optional extra)</td></tr>
-        <tr><td class="cmd">fadr FILE.mp3 [--out F] [--keep-downloads]</td><td>audio → melody + chords via the Fadr API</td></tr>
+        <tr><td class="cmd">fadr FILE.mp3 [--out F] [--keep-downloads] [--tempo-scale X]</td><td>audio → melody + chords via the Fadr API (<code class="inline">--tempo-scale 2</code> fixes half-tempo detection)</td></tr>
+        <tr><td class="cmd">score-chords REF EST [--est-part N] [--csv F]</td><td>score a chord transcription against a reference, bar by bar</td></tr>
         <tr><td class="cmd">omr FILE.pdf [--out F] [--audiveris-path P]</td><td>scanned/typeset chart → MusicXML via Audiveris</td></tr>
       </table>
     </div>

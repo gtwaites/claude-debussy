@@ -83,6 +83,53 @@ class TestBuildScore:
         assert figures == {"C", "G"}
 
 
+class TestTempoScale:
+    def _build(self, tmp_path: Path, scale: float) -> stream.Score:
+        melody, chords = tmp_path / "melody.mid", tmp_path / "chords.mid"
+        _write_melody_midi(melody)
+        _write_chords_midi(chords)
+        return fadr.build_score(melody, chords, tempo=60, tempo_scale=scale)
+
+    def test_default_scale_leaves_timing_unchanged(self, tmp_path: Path) -> None:
+        score = self._build(tmp_path, 1.0)
+        mel = [n for n in score.parts[0].recurse().notes if not isinstance(n, harmony.ChordSymbol)]
+        assert [float(n.quarterLength) for n in mel] == [1.0] * 4
+
+    def test_doubling_doubles_note_values_bars_and_tempo_mark(self, tmp_path: Path) -> None:
+        # Clock time is preserved: 4 quarters at 60 bpm == 4 halves at 120 bpm,
+        # so one 4/4 bar becomes two.
+        score = self._build(tmp_path, 2.0)
+        mel = [n for n in score.parts[0].recurse().notes if not isinstance(n, harmony.ChordSymbol)]
+        assert [n.nameWithOctave for n in mel] == ["C5", "D5", "E5", "C5"]
+        assert [float(n.quarterLength) for n in mel] == [2.0] * 4
+        assert [float(n.getOffsetInHierarchy(score.parts[0])) for n in mel] == [0.0, 2.0, 4.0, 6.0]
+        assert len(score.parts[0].getElementsByClass(stream.Measure)) == 2
+        chords = list(score.parts[1].recurse().getElementsByClass("Chord"))
+        assert [float(c.getOffsetInHierarchy(score.parts[1])) for c in chords] == [0.0, 4.0]
+        marks = list(score.parts[0].recurse().getElementsByClass("MetronomeMark"))
+        assert [m.number for m in marks] == [120]
+
+    def test_halving_halves_note_values(self, tmp_path: Path) -> None:
+        score = self._build(tmp_path, 0.5)
+        mel = [n for n in score.parts[0].recurse().notes if not isinstance(n, harmony.ChordSymbol)]
+        assert [float(n.quarterLength) for n in mel] == [0.5] * 4
+        assert len(score.parts[0].getElementsByClass(stream.Measure)) == 1
+
+    def test_tempo_and_symbols_survive_round_trip_after_rescale(self, tmp_path: Path) -> None:
+        score = self._build(tmp_path, 2.0)
+        out = tmp_path / "out.musicxml"
+        save(score, out)
+        reloaded = load(out)
+        figures = [s.figure for s in reloaded.parts[0].recurse().getElementsByClass("ChordSymbol")]
+        assert figures == ["C", "G"]
+        marks = list(reloaded.parts[0].recurse().getElementsByClass("MetronomeMark"))
+        assert [m.number for m in marks] == [120]
+
+    def test_rejects_non_positive_scale(self, tmp_path: Path) -> None:
+        with pytest.raises(ValueError):
+            self._build(tmp_path, 0)
+
+
 class TestGuessChordFigure:
     def test_correctly_spelled_triad(self) -> None:
         assert fadr._guess_chord_figure(m21_chord.Chord(["C4", "E4", "G4"])) == "C"

@@ -15,6 +15,7 @@ API docs: https://fadr.com/docs/api
 
 from __future__ import annotations
 
+import copy
 import os
 import re
 import sys
@@ -24,7 +25,7 @@ from pathlib import Path
 import requests
 from music21 import converter, harmony, metadata as m21_metadata
 from music21 import pitch as m21_pitch, stream, tempo as m21_tempo
-from music21 import key as m21_key
+from music21 import key as m21_key, meter
 from music21.chord import Chord
 
 from debussy.score_io import save
@@ -188,6 +189,34 @@ def _first_part(parsed: stream.Score | stream.Part | stream.Stream) -> stream.Pa
     return merged
 
 
+def _rescale_time(part: stream.Part, tempo_scale: float) -> stream.Part:
+    """Re-time a part for a tempo multiplied by `tempo_scale`, keeping
+    clock time fixed.
+
+    Fadr's beat tracker can lock onto half (or double) the true tempo, which
+    puts two real bars into every transcribed bar. Since
+    seconds = quarterLength * 60 / bpm, multiplying bpm by `tempo_scale`
+    means multiplying every offset and duration by `tempo_scale` too.
+    The MIDI importer's Measures are invalid once durations change, so the
+    part is flattened, rescaled, and handed to makeNotation for fresh
+    measures, rests and ties. Time signature and instrument are kept; tempo
+    marks are dropped (the caller writes a corrected one).
+    """
+    flat = part.flatten()
+    ts = flat.getElementsByClass(meter.TimeSignature).first()
+    inst = flat.getElementsByClass("Instrument").first()
+    out = stream.Part()
+    out.insert(0, copy.deepcopy(ts) if ts is not None else meter.TimeSignature("4/4"))
+    if inst is not None:
+        out.insert(0, copy.deepcopy(inst))
+    factor = tempo_scale
+    for n in flat.notes:
+        n2 = copy.deepcopy(n)
+        n2.quarterLength = float(n.quarterLength) * factor
+        out.insert(float(n.offset) * factor, n2)
+    return out.makeNotation()
+
+
 _UNIDENTIFIED = "Chord Symbol Cannot Be Identified"
 
 
@@ -236,15 +265,27 @@ def build_score(
     key: str | None = None,
     tempo: float | None = None,
     title: str | None = None,
+    tempo_scale: float = 1.0,
 ) -> stream.Score:
     """Merge a monophonic melody MIDI and a block-chord MIDI into one score:
     a Melody part (with guessed chord symbols above it) and a Chords part.
+
+    `tempo_scale` corrects a tempo-octave error in Fadr's beat tracking:
+    2.0 doubles the tempo and every note value (clock time unchanged, twice
+    as many bars); 0.5 halves both. The written tempo mark is scaled to match.
     """
+    if tempo_scale <= 0:
+        raise ValueError(f"tempo_scale must be positive, got {tempo_scale}")
+
     melody_part = _first_part(converter.parse(str(melody_midi)))
+    chord_src = _first_part(converter.parse(str(chords_midi)))
+    if tempo_scale != 1.0:
+        melody_part = _rescale_time(melody_part, tempo_scale)
+        chord_src = _rescale_time(chord_src, tempo_scale)
     melody_part.partName = "Melody"
     melody_part.id = "melody"
 
-    chord_part = _first_part(converter.parse(str(chords_midi))).chordify()
+    chord_part = chord_src.chordify()
     chord_part.partName = "Chords"
     chord_part.id = "chords"
 
@@ -264,13 +305,18 @@ def build_score(
             if figure:
                 melody_measure.insert(c.offset, harmony.ChordSymbol(figure))
 
+    # Key/tempo go inside the first Measure, for the same reason chord
+    # symbols do: loose Part-level elements beside Measures can be dropped.
+    first = melody_part.getElementsByClass(stream.Measure).first() or melody_part
     if key:
         k = _parse_fadr_key(key)
         if k is not None:
-            melody_part.insert(0, k)
+            first.insert(0, k)
 
     if tempo:
-        melody_part.insert(0, m21_tempo.MetronomeMark(number=float(tempo)))
+        for old in list(first.getElementsByClass(m21_tempo.MetronomeMark)):
+            first.remove(old)
+        first.insert(0, m21_tempo.MetronomeMark(number=round(float(tempo) * tempo_scale, 2)))
 
     score = stream.Score()
     score.metadata = m21_metadata.Metadata()
@@ -288,6 +334,7 @@ def transcribe(
     keep_downloads: bool = False,
     melody_source: str = "auto",
     resume_asset_id: str | None = None,
+    tempo_scale: float = 1.0,
 ) -> str:
     """Full pipeline: upload audio to Fadr, extract melody + chords, write MusicXML.
 
@@ -330,6 +377,7 @@ def transcribe(
     score = build_score(
         melody_path, chords_path,
         key=meta.get("key"), tempo=meta.get("tempo"), title=audio.stem,
+        tempo_scale=tempo_scale,
     )
 
     out_path = Path(out) if out else audio.with_suffix(".musicxml")
