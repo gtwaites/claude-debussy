@@ -224,6 +224,21 @@ def build_parser() -> argparse.ArgumentParser:
                       help="fraction of a bar's frames that must match for the bar to count (default 0.75)")
     p_cs.add_argument("--csv", default=None, help="also write the per-bar table to this CSV file")
     p_cs.add_argument("--summary", action="store_true", help="omit the per-bar table")
+    p_cs.add_argument("--order", default=None,
+                      help="unroll the reference's repeats / D.S. / coda into this performance order "
+                           "of written bar numbers, e.g. \"0,1-21,8-19,22-34,8-17,35-71\"")
+    p_cs.add_argument("--max-shift", type=int, default=2,
+                      help="lag scan range in steps either side of the offset (default 2)")
+    p_cs.add_argument("--time-base", default="quarters", choices=["quarters", "seconds"],
+                      help="compare on the quarter-note timeline (default) or in seconds, mapping "
+                           "each score through its own tempo marks -- use seconds when the "
+                           "reference changes tempo and the estimate does not")
+    p_cs.add_argument("--offset", default="0",
+                      help="estimate time = reference time + OFFSET (seconds or quarters, per "
+                           "--time-base), or 'auto' to fit it (default 0)")
+    p_cs.add_argument("--fermata-hold", default="0",
+                      help="seconds time base: extra seconds of pause after each fermata in the "
+                           "reference, or 'auto' to fit it jointly with the offset (default 0)")
 
     p_omr = sub.add_parser("omr", help="optical music recognition (scanned/typeset PDF or image) via Audiveris -> MusicXML")
     p_omr.add_argument("file")
@@ -411,6 +426,10 @@ def main(argv: list[str] | None = None) -> int:
             print(score_chords(
                 args.reference, args.estimate, ref_part=args.ref_part, est_part=args.est_part,
                 grid=args.grid, threshold=args.threshold, csv_out=args.csv, show_bars=not args.summary,
+                order=args.order, max_shift=args.max_shift,
+                time_base=args.time_base,
+                offset=args.offset if args.offset == 'auto' else float(args.offset),
+                fermata_hold=args.fermata_hold if args.fermata_hold == 'auto' else float(args.fermata_hold),
             ))
 
         elif args.cmd == "omr":
