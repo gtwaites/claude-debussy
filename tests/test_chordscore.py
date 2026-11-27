@@ -225,6 +225,18 @@ class TestSecondsTimeBase:
         assert fixed.bar_totals() == (2, 2, 2)
         assert fitted.fermata_hold_fitted and fitted.bar_totals() == (2, 2, 2)
 
+    def test_one_fermata_ended_differently_by_two_parts_counts_once(self) -> None:
+        from music21 import expressions as ex
+        s = stream.Score()
+        for ql in (4.0, 3.75):                       # second part ends a sixteenth early
+            p = stream.Part()
+            n = note.Note("C4", quarterLength=ql)
+            n.expressions.append(ex.Fermata())
+            p.append(n)
+            p.append(note.Note("D4", quarterLength=4.0))
+            s.insert(0, p)
+        assert chordscore.fermata_positions(s) == [4.0]
+
     def test_fermata_hold_requires_seconds(self) -> None:
         with pytest.raises(ValueError):
             chordscore.compare_chords(_reference(["C"]), _estimate([C]), fermata_hold=1.0)

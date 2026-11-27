@@ -285,13 +285,26 @@ class TempoMap:
 
 
 def fermata_positions(score: stream.Score) -> list[float]:
-    """Quarter positions where a fermata'd note or chord ends (any part), deduplicated."""
+    """Quarter positions where a fermata ends, one per fermata.
+
+    Different parts often end the same fermata at slightly different points
+    (e.g. one part's last note is a sixteenth shorter), so ends within
+    `merge_window` quarters of each other are treated as a single fermata,
+    placed at the latest end.
+    """
+    merge_window = 1.0
     pos: set[float] = set()
     for part in score.parts:
         for n in part.recurse().notes:
             if any(isinstance(x, expressions.Fermata) for x in n.expressions):
                 pos.add(round(float(n.getOffsetInHierarchy(part)) + float(n.quarterLength), 6))
-    return sorted(pos)
+    merged: list[float] = []
+    for q in sorted(pos):
+        if merged and q - merged[-1] <= merge_window:
+            merged[-1] = q
+        else:
+            merged.append(q)
+    return merged
 
 
 def _to_seconds(events: list[ChordEvent], tm: TempoMap) -> list[ChordEvent]:
